@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа №10 — jQuery</title>
+
+    
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            margin: 0;
+            padding: 40px 20px;
+            color: #252b36;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px #00000012;
+        }
+
+        h1 {
+            text-align: center;
+            color: #31558b;
+        }
+
+        h2 {
+            color: #31558b;
+        }
+
+        section {
+            margin-top: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+
+        li {
+            padding: 7px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #315fa8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #244879;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            padding: 10px;
+            margin: 8px 0 18px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        input.error {
+            border: 2px solid red;
+        }
+
+        #greeting {
+            margin-top: 20px;
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 id="page-title">Мои учебные цели</h1>
+
+    
+    <section>
+        <h2>Задание 1</h2>
+
+        <p>Список моих учебных целей:</p>
+
+        <ul id="tasks">
+            <li>Изучить HTML</li>
+            <li>Освоить CSS</li>
+            <li>Изучить JavaScript</li>
+            <li>Научиться создавать сайты</li>
+        </ul>
+
+        <button id="change-page">Выполнить действия</button>
+    </section>
+
+    
+    <section>
+        <h2>Задание 2</h2>
+
+        <form id="user-form">
+
+            <label for="name">Имя:</label>
+            <input type="text" id="name" placeholder="Введите имя">
+
+            <label for="password">Пароль:</label>
+            <input type="password" id="password" placeholder="Введите пароль">
+
+            <button type="submit">Отправить</button>
+
+        </form>
+
+        <div id="greeting"></div>
+    </section>
+
+</div>
+
+<script>
+    $(document).ready(function () {
+
+        
+
+        $("#change-page").click(function () {
+
+            $("#page-title").text("Мои цели и достижения");
+
+            
+            $("#tasks li:even").css("background-color", "#d9d9d9");
+
+        
+            $("#tasks li:odd").css("background-color", "#ffffff");
+
+        
+            if ($("#tasks li").filter(function () {
+                return $(this).text() === "Изучить jQuery";
+            }).length === 0) {
+                $("#tasks").append("<li>Изучить jQuery</li>");
+            }
+
+           
+            $("#tasks li:even").css("background-color", "#d9d9d9");
+            $("#tasks li:odd").css("background-color", "#ffffff");
+
+        });
+
+
+        $("#name").blur(function () {
+
+            if ($.trim($(this).val()) === "") {
+                $(this).css("border", "2px solid red");
+            } else {
+                $(this).css("border", "1px solid #ccc");
+            }
+
+        });
+
+        $("#user-form").submit(function (event) {
+
+            event.preventDefault();
+
+            let name = $.trim($("#name").val());
+
+            if (name === "") {
+                $("#name").css("border", "2px solid red");
+                $("#greeting").text("");
+                return;
+            }
+
+            $("#name").css("border", "1px solid #ccc");
+
+         
+            $("#greeting").text("Привет, " + name + "!");
+
+        });
+
+    });
+</script>
+
+</body>
+</html>
